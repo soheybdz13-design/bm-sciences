@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /reset-password
 
 Sitemap: https://cem-sciences.com/sitemap.xml

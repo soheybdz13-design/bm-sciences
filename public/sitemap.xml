@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://cem-sciences.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
+  <url><loc>https://cem-sciences.com/</loc></url>
+  <url><loc>https://cem-sciences.com/first</loc></url>
+  <url><loc>https://cem-sciences.com/second</loc></url>
+  <url><loc>https://cem-sciences.com/third</loc></url>
+  <url><loc>https://cem-sciences.com/fourth</loc></url>
+  <url><loc>https://cem-sciences.com/all-lessons</loc></url>
+  <url><loc>https://cem-sciences.com/about</loc></url>
+  <url><loc>https://cem-sciences.com/contact</loc></url>
+  <url><loc>https://cem-sciences.com/privacy</loc></url>
+  <url><loc>https://cem-sciences.com/terms</loc></url>
+  <url><loc>https://cem-sciences.com/disclaimer</loc></url>
 </urlset>
