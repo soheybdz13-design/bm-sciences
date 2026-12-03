@@ -44,6 +44,9 @@ const termNames = {
 }
 
 
+const MIN_DESCRIPTION_LENGTH = 120
+
+
 function getLessonFile(lesson) {
   const archiveUrl = getFileUrl(lesson.archive)
 
@@ -185,6 +188,13 @@ function LessonDetails() {
   const file = lesson ? getLessonFile(lesson) : null
 
 
+  const hasRealDescription = Boolean(
+    lesson &&
+      lesson.description &&
+      lesson.description.trim().length >= MIN_DESCRIPTION_LENGTH
+  )
+
+
   const levelName = lesson
     ? levelNames[lesson.level] || 'التعليم المتوسط'
     : 'التعليم المتوسط'
@@ -216,7 +226,7 @@ function LessonDetails() {
     title: pageTitle,
     description: pageDescription,
     canonical: `https://cem-sciences.com/lesson/${id}`,
-    noindex: !loading && (!lesson || !file),
+    noindex: !loading && (!lesson || !file || !hasRealDescription),
   })
 
 
