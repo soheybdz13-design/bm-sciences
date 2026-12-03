@@ -4,6 +4,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { getLessonById } from '../api'
 import { getFileUrl, isArchiveFile } from '../utils/fileUrl'
+import usePageMeta from '../utils/usePageMeta'
+
 
 const levelNames = {
   first: 'الأولى متوسط',
@@ -11,6 +13,7 @@ const levelNames = {
   third: 'الثالثة متوسط',
   fourth: 'الرابعة متوسط',
 }
+
 
 const sectionNames = {
   pdf: 'مذكرات PDF',
@@ -33,14 +36,17 @@ const sectionNames = {
   monthly_distribution: 'التوزيع الشهري',
 }
 
+
 const termNames = {
   term1: 'الفصل الأول',
   term2: 'الفصل الثاني',
   term3: 'الفصل الثالث',
 }
 
+
 function getLessonFile(lesson) {
   const archiveUrl = getFileUrl(lesson.archive)
+
 
   if (archiveUrl && isArchiveFile(lesson.archive)) {
     return {
@@ -52,7 +58,9 @@ function getLessonFile(lesson) {
     }
   }
 
+
   const pdfUrl = getFileUrl(lesson.pdf)
+
 
   if (pdfUrl) {
     return {
@@ -64,7 +72,9 @@ function getLessonFile(lesson) {
     }
   }
 
+
   const wordUrl = getFileUrl(lesson.word)
+
 
   if (wordUrl) {
     return {
@@ -76,7 +86,9 @@ function getLessonFile(lesson) {
     }
   }
 
+
   const pptUrl = getFileUrl(lesson.ppt)
+
 
   if (pptUrl) {
     return {
@@ -88,7 +100,9 @@ function getLessonFile(lesson) {
     }
   }
 
+
   const imageUrl = getFileUrl(lesson.image)
+
 
   if (imageUrl && lesson.image !== 'EMPTY') {
     return {
@@ -100,7 +114,9 @@ function getLessonFile(lesson) {
     }
   }
 
+
   const videoUrl = getFileUrl(lesson.video)
+
 
   if (videoUrl && lesson.video !== 'EMPTY') {
     return {
@@ -112,13 +128,16 @@ function getLessonFile(lesson) {
     }
   }
 
+
   return null
 }
+
 
 function setMetaTag(attribute, key, content) {
   let tag = document.querySelector(
     `meta[${attribute}="${key}"]`
   )
+
 
   if (!tag) {
     tag = document.createElement('meta')
@@ -126,24 +145,31 @@ function setMetaTag(attribute, key, content) {
     document.head.appendChild(tag)
   }
 
+
   tag.setAttribute('content', content)
+
 
   return tag
 }
 
+
 function LessonDetails() {
   const { id } = useParams()
 
+
   const [lesson, setLesson] = useState(null)
   const [loading, setLoading] = useState(true)
+
 
   useEffect(() => {
     loadLesson()
   }, [id])
 
+
   async function loadLesson() {
     try {
       setLoading(true)
+
 
       const data = await getLessonById(id)
       setLesson(data)
@@ -155,65 +181,67 @@ function LessonDetails() {
     }
   }
 
-  useEffect(() => {
-    if (!lesson) return
 
-    const levelName =
-      levelNames[lesson.level] || 'التعليم المتوسط'
+  const file = lesson ? getLessonFile(lesson) : null
 
-    const sectionName =
-      sectionNames[lesson.section] || 'ملفات العلوم الطبيعية'
 
-    const termName = lesson.term
-      ? termNames[lesson.term]
-      : ''
+  const levelName = lesson
+    ? levelNames[lesson.level] || 'التعليم المتوسط'
+    : 'التعليم المتوسط'
 
-    const pageTitle = `${lesson.title} | ${levelName} | CEM Sciences`
 
-    const pageDescription =
-      lesson.description ||
+  const sectionName = lesson
+    ? sectionNames[lesson.section] || 'ملفات العلوم الطبيعية'
+    : 'ملفات العلوم الطبيعية'
+
+
+  const termName =
+    lesson && lesson.term ? termNames[lesson.term] || '' : ''
+
+
+  const pageTitle = lesson
+    ? `${lesson.title} | ${levelName} | CEM Sciences`
+    : 'الملف غير متاح | CEM Sciences'
+
+
+  const pageDescription = lesson
+    ? lesson.description ||
       `${sectionName} في مادة علوم الطبيعة والحياة للسنة ${levelName}${
         termName ? `، ${termName}` : ''
       }. تحميل ومعاينة الملف من موقع CEM Sciences.`
+    : 'الملف المطلوب غير متاح حاليًا.'
 
-    const pageUrl = `https://cem-sciences.com/lesson/${id}`
 
-    document.title = pageTitle
+  usePageMeta({
+    title: pageTitle,
+    description: pageDescription,
+    canonical: `https://cem-sciences.com/lesson/${id}`,
+    noindex: !loading && (!lesson || !file),
+  })
 
-    const descriptionTag = setMetaTag(
-      'name',
-      'description',
-      pageDescription
-    )
+
+  useEffect(() => {
+    if (!lesson) return
+
 
     setMetaTag('property', 'og:title', pageTitle)
+    setMetaTag('property', 'og:description', pageDescription)
     setMetaTag(
       'property',
-      'og:description',
-      pageDescription
+      'og:url',
+      `https://cem-sciences.com/lesson/${id}`
     )
-    setMetaTag('property', 'og:url', pageUrl)
     setMetaTag('name', 'twitter:title', pageTitle)
-    setMetaTag(
-      'name',
-      'twitter:description',
-      pageDescription
-    )
+    setMetaTag('name', 'twitter:description', pageDescription)
+
 
     return () => {
-      document.title =
-        'CEM Sciences | علوم الطبيعة والحياة للتعليم المتوسط'
-
-      descriptionTag.setAttribute(
-        'content',
-        'CEM Sciences منصة تعليمية لعلوم الطبيعة والحياة للتعليم المتوسط في الجزائر. مذكرات، فروض، اختبارات، تمارين، ملخصات، مخططات، عروض PowerPoint وفيديوهات.'
-      )
-
       setMetaTag(
         'property',
         'og:title',
         'CEM Sciences | علوم الطبيعة والحياة للتعليم المتوسط'
       )
+
 
       setMetaTag(
         'property',
@@ -221,11 +249,13 @@ function LessonDetails() {
         'منصة تعليمية لعلوم الطبيعة والحياة للتعليم المتوسط: مذكرات، فروض، اختبارات، تمارين، ملخصات وعروض.'
       )
 
+
       setMetaTag(
         'property',
         'og:url',
         'https://cem-sciences.com/'
       )
+
 
       setMetaTag(
         'name',
@@ -233,18 +263,21 @@ function LessonDetails() {
         'CEM Sciences | علوم الطبيعة والحياة للتعليم المتوسط'
       )
 
+
       setMetaTag(
         'name',
         'twitter:description',
         'منصة تعليمية لعلوم الطبيعة والحياة للتعليم المتوسط.'
       )
     }
-  }, [lesson, id])
+  }, [lesson, id, pageTitle, pageDescription])
+
 
   if (loading) {
     return (
       <>
         <Navbar />
+
 
         <main className="page">
           <h2 style={{ textAlign: 'center' }}>
@@ -252,20 +285,24 @@ function LessonDetails() {
           </h2>
         </main>
 
+
         <Footer />
       </>
     )
   }
+
 
   if (!lesson) {
     return (
       <>
         <Navbar />
 
+
         <main className="page">
           <h1 className="level-title">
             الملف غير متاح مؤقتًا
           </h1>
+
 
           <div
             style={{
@@ -277,32 +314,24 @@ function LessonDetails() {
           >
             <p>الملف غير موجود أو لا يمكن تحميله حاليًا.</p>
 
+
             <Link to="/" className="lesson-btn">
               العودة للرئيسية
             </Link>
           </div>
         </main>
 
+
         <Footer />
       </>
     )
   }
 
-  const file = getLessonFile(lesson)
 
   const backPath = lesson.term
     ? `/${lesson.level}/${lesson.section}/${lesson.term}`
     : `/${lesson.level}/${lesson.section}`
 
-  const levelName =
-    levelNames[lesson.level] || 'التعليم المتوسط'
-
-  const sectionName =
-    sectionNames[lesson.section] || 'ملفات العلوم الطبيعية'
-
-  const termName = lesson.term
-    ? termNames[lesson.term]
-    : ''
 
   const generatedDescription =
     lesson.description ||
@@ -310,9 +339,11 @@ function LessonDetails() {
       termName ? `، ${termName}` : ''
     }.`
 
+
   return (
     <>
       <Navbar />
+
 
       <main className="page">
         <p
@@ -326,6 +357,7 @@ function LessonDetails() {
           {termName ? ` — ${termName}` : ''}
         </p>
 
+
         <h1
           className="level-title"
           style={{
@@ -337,6 +369,7 @@ function LessonDetails() {
           {lesson.title}
         </h1>
 
+
         <p
           style={{
             textAlign: 'center',
@@ -347,6 +380,7 @@ function LessonDetails() {
         >
           {generatedDescription}
         </p>
+
 
         <div
           style={{
@@ -360,6 +394,7 @@ function LessonDetails() {
               <p style={{ marginBottom: '20px' }}>
                 {file.label}
               </p>
+
 
               {file.type === 'image' && (
                 <img
@@ -375,6 +410,7 @@ function LessonDetails() {
                 />
               )}
 
+
               {file.type === 'video' && (
                 <video
                   controls
@@ -388,6 +424,7 @@ function LessonDetails() {
                   متصفحك لا يدعم تشغيل الفيديو.
                 </video>
               )}
+
 
               <div
                 style={{
@@ -406,6 +443,7 @@ function LessonDetails() {
                   {file.openLabel}
                 </a>
 
+
                 <a
                   href={file.url}
                   download
@@ -413,6 +451,7 @@ function LessonDetails() {
                 >
                   {file.downloadLabel}
                 </a>
+
 
                 <Link to={backPath} className="lesson-btn">
                   العودة إلى القسم
@@ -425,6 +464,7 @@ function LessonDetails() {
                 الملف غير متوفر حاليًا.
               </p>
 
+
               <Link to={backPath} className="lesson-btn">
                 العودة إلى القسم
               </Link>
@@ -433,9 +473,11 @@ function LessonDetails() {
         </div>
       </main>
 
+
       <Footer />
     </>
   )
 }
+
 
 export default LessonDetails
