@@ -5,6 +5,7 @@ import { Capacitor } from '@capacitor/core'
 import { supabase } from './lib/supabaseClient'
 import './App.css'
 
+
 import Home from './pages/Home'
 import First from './pages/First'
 import Second from './pages/Second'
@@ -19,15 +20,19 @@ import Lessons from './pages/Lessons'
 import AllLessons from './pages/AllLessons'
 import ResetPassword from './pages/ResetPassword'
 import LessonDetails from './pages/LessonDetails'
+import NotFound from './pages/NotFound'
+
 
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import Disclaimer from './pages/Disclaimer'
 
+
 function AppRoutes() {
   const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
+
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -35,19 +40,23 @@ function AppRoutes() {
       setLoading(false)
     })
 
+
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, currentSession) => {
       setSession(currentSession)
     })
 
+
     return () => subscription.unsubscribe()
   }, [])
+
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) {
       return undefined
     }
+
 
     const listener = CapacitorApp.addListener(
       'backButton',
@@ -57,16 +66,19 @@ function AppRoutes() {
           return
         }
 
+
         if (window.location.pathname !== '/') {
           navigate(-1)
         }
       }
     )
 
+
     return () => {
       listener.then(handle => handle.remove())
     }
   }, [navigate])
+
 
   if (loading) {
     return (
@@ -76,27 +88,33 @@ function AppRoutes() {
     )
   }
 
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+
 
       <Route path="/first" element={<First />} />
       <Route path="/second" element={<Second />} />
       <Route path="/third" element={<Third />} />
       <Route path="/fourth" element={<Fourth />} />
 
+
       <Route
         path="/lessons/:level"
         element={<Lessons />}
       />
+
 
       <Route
         path="/all-lessons"
         element={<AllLessons />}
       />
 
+
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
+
 
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
@@ -105,12 +123,15 @@ function AppRoutes() {
         element={<Disclaimer />}
       />
 
+
       <Route path="/login" element={<Login />} />
+
 
       <Route
         path="/reset-password"
         element={<ResetPassword />}
       />
+
 
       <Route
         path="/admin"
@@ -123,25 +144,30 @@ function AppRoutes() {
         }
       />
 
+
       <Route
         path="/lesson/:id"
         element={<LessonDetails />}
       />
+
 
       <Route
         path="/:level/:section/:term"
         element={<LevelPage />}
       />
 
+
       <Route
         path="/:level/:section"
         element={<LevelPage />}
       />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }
+
 
 export default function App() {
   return <AppRoutes />

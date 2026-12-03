@@ -23,10 +23,14 @@ export default function usePageMeta({
       desc.setAttribute('content', description)
     }
 
-    const link = document.createElement('link')
-    link.setAttribute('rel', 'canonical')
-    link.setAttribute('href', canonical)
-    document.head.appendChild(link)
+    let link = null
+
+    if (canonical) {
+      link = document.createElement('link')
+      link.setAttribute('rel', 'canonical')
+      link.setAttribute('href', canonical)
+      document.head.appendChild(link)
+    }
 
     let robots = null
 
@@ -44,7 +48,9 @@ export default function usePageMeta({
         desc.setAttribute('content', previousDesc)
       }
 
-      link.remove()
+      if (link) {
+        link.remove()
+      }
 
       if (robots) {
         robots.remove()
