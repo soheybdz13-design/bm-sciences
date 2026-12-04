@@ -26,6 +26,8 @@ import NotFound from './pages/NotFound'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import Disclaimer from './pages/Disclaimer'
+import Guides from './pages/Guides'
+import GuideDetails from './pages/GuideDetails'
 
 
 function AppRoutes() {
@@ -163,6 +165,8 @@ function AppRoutes() {
       />
 
 
+      <Route path="/guides" element={<Guides />} />
+      <Route path="/guides/:slug" element={<GuideDetails />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
