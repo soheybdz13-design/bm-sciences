@@ -4,6 +4,7 @@
   termNames,
   termThemes,
 } from '../data/levelContent'
+import { Link } from 'react-router-dom'
 import usePageMeta from '../utils/usePageMeta'
 
 function LevelHomeIntro({ level }) {
@@ -46,6 +47,16 @@ function LevelHomeIntro({ level }) {
         الفصل، إضافة إلى وثائق المنهاج والتدرج السنوي للأساتذة.
       </p>
 
+      {level === 'fourth' && (
+        <p style={{ marginBottom: '14px' }}>
+          للتحضير لامتحان شهادة التعليم المتوسط اقرأ{' '}
+          <Link to="/guides/bem-science-revision-plan">
+            دليل التحضير لامتحان علوم الطبيعة والحياة
+          </Link>
+          .
+        </p>
+      )}
+
       {themes && (
         <>
           <h2 style={{ marginBottom: '10px' }}>
@@ -72,3 +83,4 @@ function LevelHomeIntro({ level }) {
 }
 
 export default LevelHomeIntro
+

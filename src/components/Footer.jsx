@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 
 function Footer() {
   const linkStyle = {
@@ -44,6 +44,12 @@ function Footer() {
 
         <Link to="/disclaimer" style={linkStyle}>
           إخلاء المسؤولية
+        </Link>
+
+        <span style={separatorStyle}>|</span>
+
+        <Link to="/guides" style={linkStyle}>
+          أدلة ومقالات
         </Link>
       </div>
 
