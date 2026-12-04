@@ -1,4 +1,4 @@
-import Navbar from '../components/Navbar'
+﻿import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 function Disclaimer() {
@@ -58,8 +58,8 @@ function Disclaimer() {
           </p>
 
           <p>
-            <a href="mailto:bm1sciences@gmail.com">
-              bm1sciences@gmail.com
+            <a href="mailto:cem.sciences@gmail.com">
+              cem.sciences@gmail.com
             </a>
           </p>
         </div>
