@@ -1,5 +1,6 @@
-import Navbar from '../components/Navbar'
+﻿import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import LevelHomeIntro from '../components/LevelHomeIntro'
 import { Link } from 'react-router-dom'
 
 import {
@@ -127,6 +128,8 @@ function Second() {
             </Link>
           ))}
         </div>
+
+        <LevelHomeIntro level="second" />
       </div>
 
       <Footer />
