@@ -1,57 +1,70 @@
-import { useEffect, useState } from 'react'
-import { getAllLessons } from '../api'
-import LessonCard from '../components/LessonCard'
+import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import usePageMeta from '../utils/usePageMeta'
+import { levelNames, sectionNames } from '../data/levelContent'
 
 function AllLessons() {
-  const [lessons, setLessons] = useState([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    loadLessons()
-  }, [])
-
-  async function loadLessons() {
-    setLoading(true)
-
-    try {
-      const data = await getAllLessons()
-      setLessons(data || [])
-    } catch (error) {
-      console.error(error)
-      setLessons([])
-    } finally {
-      setLoading(false)
-    }
-  }
+  usePageMeta({
+    title: 'فهرس الموارد التعليمية | CEM Sciences',
+    description:
+      'فهرس موارد مادة علوم الطبيعة والحياة للتعليم المتوسط حسب المستوى والقسم: مذكرات، فروض، اختبارات، ملخصات وتمارين.',
+    canonical: 'https://cem-sciences.com/all-lessons',
+    noindex: true,
+  })
 
   return (
     <>
       <Navbar />
 
-      <div className="page">
-        <h1>كل الدروس والملفات</h1>
+      <main className="page" dir="rtl">
+        <h1 className="level-title">فهرس الموارد التعليمية</h1>
 
-        {loading ? (
-          <p>جاري تحميل الملفات...</p>
-        ) : lessons.length === 0 ? (
-          <p
-            style={{
-              textAlign: 'center',
-              lineHeight: 1.9,
-              maxWidth: '700px',
-              margin: '30px auto',
-            }}
+        <p
+          style={{
+            maxWidth: '800px',
+            margin: '0 auto 30px',
+            lineHeight: 2,
+            textAlign: 'center',
+          }}
+        >
+          اختر المستوى الدراسي ثم نوع المورد الذي تحتاجه. تضم كل
+          سنة من التعليم المتوسط مذكرات وملخصات وتمارين وفروضًا
+          واختبارات ومواضيع شهادة التعليم المتوسط، مرتبة حسب القسم
+          والفصل الدراسي.
+        </p>
+
+        {Object.entries(levelNames).map(([level, levelName]) => (
+          <section
+            key={level}
+            style={{ maxWidth: '900px', margin: '0 auto 30px' }}
           >
-            لا توجد ملفات متاحة حاليًا.
-          </p>
-        ) : (
-          lessons.map(lesson => (
-            <LessonCard key={lesson.id} lesson={lesson} />
-          ))
-        )}
-      </div>
+            <h2 style={{ marginBottom: '12px' }}>
+              <Link to={`/${level}`}>{levelName}</Link>
+            </h2>
+
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '10px',
+              }}
+            >
+              {Object.entries(sectionNames).map(
+                ([section, sectionName]) => (
+                  <Link
+                    key={section}
+                    to={`/${level}/${section}`}
+                    className="lesson-btn"
+                  >
+                    {sectionName}
+                  </Link>
+                )
+              )}
+            </div>
+          </section>
+        ))}
+      </main>
 
       <Footer />
     </>
