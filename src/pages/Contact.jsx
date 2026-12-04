@@ -22,14 +22,13 @@ function Contact() {
       setLoading(true);
 
       const response = await fetch(
-        "/.netlify/functions/send-notification",
+        "https://api.cem-sciences.com/api/contact",
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            type: "contact",
             name: name.trim(),
             email: email.trim(),
             message: message.trim(),
@@ -61,6 +60,13 @@ function Contact() {
 
       <div className="page">
         <h1>اتصل بنا</h1>
+
+        <p style={{ textAlign: "center", marginBottom: "20px" }}>
+          يمكنك مراسلتنا مباشرة على البريد:{" "}
+          <a href="mailto:cem.sciences@gmail.com">
+            cem.sciences@gmail.com
+          </a>
+        </p>
 
         <form className="contact-form" onSubmit={handleSubmit}>
           <input
