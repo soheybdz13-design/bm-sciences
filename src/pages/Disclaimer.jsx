@@ -1,7 +1,15 @@
-﻿import Navbar from '../components/Navbar'
+﻿import usePageMeta from '../utils/usePageMeta'
+import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 function Disclaimer() {
+  usePageMeta({
+    title: 'إخلاء المسؤولية | CEM Sciences',
+    description:
+      'إخلاء المسؤولية الخاص بموقع CEM Sciences والمواد التعليمية المنشورة فيه.',
+    canonical: 'https://cem-sciences.com/disclaimer',
+  })
+
   return (
     <>
       <Navbar />
@@ -71,3 +79,4 @@ function Disclaimer() {
 }
 
 export default Disclaimer
+

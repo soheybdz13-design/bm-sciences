@@ -1,7 +1,15 @@
-﻿import Navbar from '../components/Navbar'
+﻿import usePageMeta from '../utils/usePageMeta'
+import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 function Terms() {
+  usePageMeta({
+    title: 'شروط الاستخدام | CEM Sciences',
+    description:
+      'شروط استخدام موقع CEM Sciences للمواد التعليمية في علوم الطبيعة والحياة للتعليم المتوسط.',
+    canonical: 'https://cem-sciences.com/terms',
+  })
+
   return (
     <>
       <Navbar />
@@ -78,3 +86,4 @@ function Terms() {
 }
 
 export default Terms
+

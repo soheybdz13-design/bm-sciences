@@ -1,7 +1,15 @@
+﻿import usePageMeta from '../utils/usePageMeta'
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 function About() {
+  usePageMeta({
+    title: 'من نحن | CEM Sciences',
+    description:
+      'تعرف على CEM Sciences، منصة تعليمية لعلوم الطبيعة والحياة لتلاميذ وأساتذة التعليم المتوسط.',
+    canonical: 'https://cem-sciences.com/about',
+  })
+
   return (
     <>
       <Navbar />

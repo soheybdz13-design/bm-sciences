@@ -1,7 +1,15 @@
+﻿import usePageMeta from '../utils/usePageMeta'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 function Privacy() {
+  usePageMeta({
+    title: 'سياسة الخصوصية | CEM Sciences',
+    description:
+      'توضح هذه الصفحة المعلومات التي نجمعها من زوار موقع CEM Sciences وكيف نستعملها وما هي خياراتك.',
+    canonical: 'https://cem-sciences.com/privacy',
+  })
+
   return (
     <>
       <Navbar />

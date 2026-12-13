@@ -1,8 +1,16 @@
+﻿import usePageMeta from '../utils/usePageMeta'
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 function Contact() {
+  usePageMeta({
+    title: 'اتصل بنا | CEM Sciences',
+    description:
+      'تواصل مع فريق CEM Sciences للاستفسارات والاقتراحات وللإبلاغ عن أي مشكلة في الموقع.',
+    canonical: 'https://cem-sciences.com/contact',
+  })
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
